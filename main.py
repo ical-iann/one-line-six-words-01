@@ -22,10 +22,16 @@ MAX_CHARS = 60
 
 
 def check_gate(line: str) -> None:
-    """Raise AssertionError unless *line* passes the competition gate."""
+    """Raise AssertionError unless *line* passes the competition gate.
+
+    The gate mirrors the sealed scorer: the story must be exactly
+    MAX_WORDS words (six words, no more, no less) and at most MAX_CHARS
+    characters, a single UTF-8 line with no surrounding whitespace.
+    """
     words = line.split()
     assert len(words) == MAX_WORDS, (
-        f"line has {len(words)} words, gate is exactly {MAX_WORDS}"
+        f"gate failed: line has {len(words)} words, "
+        f"expected exactly {MAX_WORDS} words"
     )
     assert 1 <= len(line) <= MAX_CHARS, (
         f"line is {len(line)} chars, gate is 1-{MAX_CHARS}"
