@@ -28,6 +28,8 @@ def check_gate(line: str) -> None:
     MAX_WORDS words (six words, no more, no less) and at most MAX_CHARS
     characters, a single UTF-8 line with no surrounding whitespace.
     """
+    # split() counts whitespace-separated tokens, so "Payday" and
+    # "finally:" each count as one word even with attached punctuation.
     words = line.split()
     assert len(words) == MAX_WORDS, (
         f"gate failed: line has {len(words)} words, "
